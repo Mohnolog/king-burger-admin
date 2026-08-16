@@ -1,0 +1,91 @@
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 40px;
+  background-color: #ffffff;
+  border-bottom: 1px solid #e2e2e2;
+}
+
+.navbar .logo {
+  width: 80px;
+  height: auto;
+}
+
+.navbar h2 {
+  font-size: 20px;
+  color: #333333;
+  margin: 0;
+}
+
+/* Alignement de la section profil + bouton */
+.profile-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.profile-container {
+  position: relative;
+  cursor: pointer;
+  display: inline-block;
+}
+
+.profile {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #e2e2e2;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.profile:hover {
+  transform: scale(1.05);
+  border-color: #ed7800;
+}
+
+.profile.loading {
+  opacity: 0.5;
+}
+
+/* Bouton de suppression discret */
+.remove-avatar-btn {
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  background-color: #ff4d4d;
+  color: white;
+  border: 1px solid #ffffff;
+  border-radius: 50%;
+  width: 16px;
+  height: 16px;
+  font-size: 9px;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+.remove-avatar-btn:hover {
+  background-color: #d32f2f;
+  transform: scale(1.1);
+}
+
+.logout-btn {
+  background-color: transparent;
+  color: #555555;
+  border: 1px solid #555555;
+  padding: 8px 16px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.logout-btn:hover {
+  background-color: #333333;
+  color: #ffffff;
+}
