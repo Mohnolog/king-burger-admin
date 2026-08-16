@@ -7,7 +7,7 @@ import { BrowserRouter as Router, Routes, Route, Navigate } from "react-router-d
 import Home from "./pages/home/Home";
 import Add from "./pages/add/Add";
 import List from "./pages/list/List";
-import Orders from "./pages/orders/Orders";
+import Orders from "./pages/Orders/Orders";
 import Login from "./pages/login/Login";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
