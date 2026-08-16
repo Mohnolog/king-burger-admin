@@ -1,0 +1,84 @@
+.add {
+  flex: 1;
+  padding: 30px 40px;
+  color: #555555;
+  font-size: 15px;
+}
+
+.add form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 500px;
+}
+
+.flex-col {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.flex-col label {
+  font-weight: 500;
+  color: #333333;
+}
+
+/* .add-img-upload img {
+  width: 120px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 6px;
+  border: 1px dashed #cccccc;
+  cursor: pointer;
+} */
+.add-img-upload img {
+  width: 120px;
+  height: 90px;
+  object-fit: cover;
+  border: 2px dashed #cccccc;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+
+.add-img-upload img:hover {
+  border-color: #ed7800;
+}
+.add-product-name input,
+.add-product-description textarea,
+.add-category select,
+.add-price input {
+  padding: 10px 12px;
+  border: 1px solid #cccccc;
+  border-radius: 6px;
+  outline: none;
+  font-size: 14px;
+}
+
+.add-product-name input:focus,
+.add-product-description textarea:focus,
+.add-category select:focus,
+.add-price input:focus {
+  border-color: #ed7800;
+}
+
+.add-category-price {
+  display: flex;
+  gap: 20px;
+}
+
+.add-btn {
+  width: 140px;
+  padding: 10px 15px;
+  border: none;
+  border-radius: 6px;
+  background-color: #222222;
+  color: #ffffff;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.add-btn:hover {
+  background-color: #ed7800;
+}
