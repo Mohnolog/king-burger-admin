@@ -16,7 +16,7 @@ import axios from "axios";
 axios.defaults.withCredentials = true;
 
 function App() {
-  const url = import.meta.env.VITE_REACT_APP_BASE_URL || "http://localhost:3000";
+  const url = import.meta.env.VITE_REACT_APP_BASE_URL || "https://burgerking-back-end.onrender.com";
 
   const [token, setToken] = useState(Cookies.get("token") || null);
   const [userType, setUserType] = useState(localStorage.getItem("userType") || null);
