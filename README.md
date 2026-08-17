@@ -4,8 +4,8 @@ Application d'administration pour la gestion de King Burger.
 
 ## 📁 Arborescence du projet
 
-          
-   admin                          
+```text      
+admin                          
 ├─ docs                        
 │  └─ schema-architecture.png  
 ├─ public                      
@@ -55,9 +55,31 @@ Application d'administration pour la gestion de King Burger.
 ├─ README.md                   
 ├─ vite.config.js              
 └─ yarn.lock                   
-           
+```           
 
 
 ## 🗺️ Schéma d'architecture
 
 ![Architecture Front-end](./docs/schema-architecture.png)
+
+
+
+Projet complet d'application de commande de burgers (Stack MERN).
+
+## 🚀 Démarrage en local
+
+### 1. front-end
+
+```bash
+cd admin
+yarn
+yarn dev
+```
+
+
+## 🌐 Liens de Production
+- **Client :** https://king-burger-client.netlify.app
+
+- **Admin :** https://king-burger-admin.netlify.app
+
+- **Back-end API :** https://burgerking-back-end.onrender.com
