@@ -1,0 +1,33 @@
+flowchart LR
+    MAIN["main.jsx<br/>Point d'entrée"] --> BANNER["TrainingBanner"]
+    MAIN --> APP["App.jsx<br/>Routes et connexion"]
+
+    APP -- "non connecté" --> LOGIN["Login<br/>/login"]
+    APP -- "Admin ou Demo" --> NAVBAR["Navbar<br/>Photo de profil"]
+    APP -- "Admin ou Demo" --> LAYOUT["Layout"]
+    LAYOUT --> SIDEBAR["Sidebar"]
+
+    subgraph PAGES["pages affichées dans Layout"]
+        HOME["Home<br/>/"]
+        ORDERS["Orders<br/>/orders"]
+        ADD["Add<br/>/add"]
+        LIST["List<br/>/list"]
+        CATEGORIES["Categories<br/>/categories"]
+    end
+
+    LAYOUT --> HOME & ORDERS & ADD & LIST & CATEGORIES
+    ADD & LIST & CATEGORIES --> HOOK["useCategories<br/>hooks"]
+    ADD & NAVBAR --> ASSETS["assets<br/>Logo et icônes"]
+
+    LOGIN & NAVBAR & ORDERS & ADD & LIST & CATEGORIES & HOOK -.-> API[("API KingBurger")]
+
+    classDef entry fill:#e5502b,stroke:#333,color:#fff
+    classDef page fill:#2e7d4f,stroke:#333,color:#fff
+    classDef comp fill:#1f6f8b,stroke:#333,color:#fff
+    classDef data fill:#ffc53d,stroke:#333,color:#222
+    classDef ext fill:#222,stroke:#333,color:#fff
+    class MAIN,APP entry
+    class LOGIN,HOME,ORDERS,ADD,LIST,CATEGORIES page
+    class BANNER,NAVBAR,LAYOUT,SIDEBAR comp
+    class HOOK,ASSETS data
+    class API ext
