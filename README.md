@@ -26,9 +26,12 @@ admin
 │  │  ├─ navbar                
 │  │  │  ├─ Navbar.css         
 │  │  │  └─ Navbar.jsx         
-│  │  └─ sidebar               
-│  │     ├─ Sidebar.css        
-│  │     └─ Sidebar.jsx        
+│  │  ├─ sidebar               
+│  │  │  ├─ Sidebar.css        
+│  │  │  └─ Sidebar.jsx        
+│  │  └─ trainingBanner        
+│  │     ├─ TrainingBanner.css 
+│  │     └─ TrainingBanner.jsx 
 │  ├─ hooks                    
 │  │  └─ useCategories.js      
 │  ├─ pages                    
