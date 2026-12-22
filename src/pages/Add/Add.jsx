@@ -5,7 +5,7 @@ import axios from "axios";
 import { toast } from "react-toastify";
 import { assets } from "../../assets/admin_assets/assets";
 
-const Add = ({ url }) => {
+const Add = ({ url, token }) => {
   const [data, setData] = useState({
     name: "",
     price: "",
@@ -42,6 +42,7 @@ const Add = ({ url }) => {
     try {
       const response = await axios.post(`${url}/api/products/add`, formData, {
         headers: {
+          Authorization: `Bearer ${token}`,
           "Content-Type": "multipart/form-data",
         },
       });
@@ -137,6 +138,7 @@ const Add = ({ url }) => {
 
 Add.propTypes = {
   url: PropTypes.string.isRequired,
+  token: PropTypes.string.isRequired,
 };
 
 export default Add;

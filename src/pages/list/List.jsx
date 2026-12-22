@@ -4,7 +4,7 @@ import "./List.css";
 import axios from "axios";
 import { toast } from "react-toastify";
 
-const List = ({ url }) => {
+const List = ({ url, token }) => {
   const [list, setList] = useState([]);
   const [loading, setLoading] = useState(true);
 
@@ -28,7 +28,9 @@ const List = ({ url }) => {
   // Supprimer un produit
   const removeFood = async (foodId) => {
     try {
-      const response = await axios.delete(`${url}/api/products/${foodId}`);
+      const response = await axios.delete(`${url}/api/products/${foodId}`, {
+        headers: { Authorization: `Bearer ${token}` },
+      });
       if (response.data.success) {
         toast.success("Produit supprimé !");
         await fetchList(); // Rafraîchir la liste
@@ -79,6 +81,7 @@ const List = ({ url }) => {
 
 List.propTypes = {
   url: PropTypes.string.isRequired,
+  token: PropTypes.string.isRequired,
 };
 
 export default List;

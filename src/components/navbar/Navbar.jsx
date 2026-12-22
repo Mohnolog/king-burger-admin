@@ -4,8 +4,9 @@ import { assets } from "../../assets/admin_assets/assets";
 import PropTypes from "prop-types";
 import Cookies from "js-cookie";
 import axios from "axios";
+import { toast } from "react-toastify";
 
-const Navbar = ({ setUser, user, setUserProfile }) => {
+const Navbar = ({ url, setUser, user, setUserProfile }) => {
   const fileInputRef = useRef(null);
   const [loading, setLoading] = useState(false);
 
@@ -34,7 +35,7 @@ const Navbar = ({ setUser, user, setUserProfile }) => {
     try {
       setLoading(true);
       const token = Cookies.get("token");
-      const res = await axios.post("http://localhost:3000/api/user/upload-avatar", formData, {
+      const res = await axios.post(`${url}/api/user/upload-avatar`, formData, {
         headers: { 
           Authorization: `Bearer ${token}`,
           "Content-Type": "multipart/form-data" 
@@ -47,6 +48,7 @@ const Navbar = ({ setUser, user, setUserProfile }) => {
       }
     } catch (err) {
       console.error("Erreur lors du changement de photo :", err);
+      toast.error("Impossible de changer la photo");
     } finally {
       setLoading(false);
     }
@@ -58,7 +60,7 @@ const Navbar = ({ setUser, user, setUserProfile }) => {
     try {
       setLoading(true);
       const token = Cookies.get("token");
-      const res = await axios.delete("http://localhost:3000/api/user/remove-avatar", {
+      const res = await axios.delete(`${url}/api/user/remove-avatar`, {
         headers: { Authorization: `Bearer ${token}` },
         withCredentials: true
       });
@@ -68,6 +70,7 @@ const Navbar = ({ setUser, user, setUserProfile }) => {
       }
     } catch (err) {
       console.error("Erreur lors de la suppression de l'image :", err);
+      toast.error("Impossible de supprimer la photo");
     } finally {
       setLoading(false);
     }
@@ -115,6 +118,7 @@ const Navbar = ({ setUser, user, setUserProfile }) => {
 };
 
 Navbar.propTypes = {
+  url: PropTypes.string.isRequired,
   setUser: PropTypes.func.isRequired,
   user: PropTypes.object,
   setUserProfile: PropTypes.func,

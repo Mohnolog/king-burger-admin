@@ -35,7 +35,7 @@ const Login = ({ url, setUser }) => {
           toast.success("Connexion Administration réussie !");
           
           // Mise à jour de l'état global
-          setUser(response.data.token, role);
+          setUser(response.data.token, role, { account: response.data.account });
 
           // Redirection vers le tableau de bord Admin
           navigate("/orders"); 
