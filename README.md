@@ -29,20 +29,25 @@ admin
 │  │  └─ sidebar               
 │  │     ├─ Sidebar.css        
 │  │     └─ Sidebar.jsx        
+│  ├─ hooks                    
+│  │  └─ useCategories.js      
 │  ├─ pages                    
-│  │  ├─ add                   
+│  │  ├─ Add                   
 │  │  │  ├─ Add.css            
 │  │  │  └─ Add.jsx            
-│  │  ├─ home                  
+│  │  ├─ Categories            
+│  │  │  ├─ Categories.css     
+│  │  │  └─ Categories.jsx     
+│  │  ├─ Home                  
 │  │  │  ├─ Home.css           
 │  │  │  └─ Home.jsx           
-│  │  ├─ list                  
+│  │  ├─ List                  
 │  │  │  ├─ List.css           
 │  │  │  └─ List.jsx           
-│  │  ├─ login                 
+│  │  ├─ Login                 
 │  │  │  ├─ Login.css          
 │  │  │  └─ Login.jsx          
-│  │  └─ orders                
+│  │  └─ Orders                
 │  │     ├─ Orders.css         
 │  │     └─ Orders.jsx         
 │  ├─ App.css                  

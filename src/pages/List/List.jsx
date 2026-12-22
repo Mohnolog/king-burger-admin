@@ -3,8 +3,10 @@ import PropTypes from "prop-types";
 import "./List.css";
 import axios from "axios";
 import { toast } from "react-toastify";
+import useCategories from "../../hooks/useCategories";
 
 const List = ({ url, token }) => {
+  const { categories } = useCategories(url);
   const [list, setList] = useState([]);
   const [loading, setLoading] = useState(true);
 
@@ -67,7 +69,7 @@ const List = ({ url, token }) => {
           <div key={item._id} className="list-table-format">
             <img src={item.image} alt={item.name} />
             <p>{item.name}</p>
-            <p>{item.category}</p>
+            <p>{categories.find((c) => c.slug === item.category)?.name || item.category}</p>
             <p>{item.price.toFixed(2)} €</p>
             <p onClick={() => removeFood(item._id)} className="cursor delete-btn">
               X

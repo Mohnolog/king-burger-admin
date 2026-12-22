@@ -32,6 +32,14 @@ const Sidebar = () => {
         </NavLink>
 
         <NavLink 
+          to="/categories" 
+          className={({ isActive }) => `sidebar-option ${isActive ? "active" : ""}`}
+        >
+          <span className="sidebar-emoji">🗂️</span>
+          <p>Catégories</p>
+        </NavLink>
+
+        <NavLink 
           to="/orders" 
           className={({ isActive }) => `sidebar-option ${isActive ? "active" : ""}`}
         >

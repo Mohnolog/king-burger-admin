@@ -7,6 +7,7 @@ import { BrowserRouter as Router, Routes, Route, Navigate } from "react-router-d
 import Home from "./pages/Home/Home";
 import Add from "./pages/Add/Add";
 import List from "./pages/List/List";
+import Categories from "./pages/Categories/Categories";
 import Orders from "./pages/Orders/Orders";
 import Login from "./pages/Login/Login";
 import { ToastContainer } from "react-toastify";
@@ -94,6 +95,7 @@ function App() {
               <Route path="/" element={<Home user={user} />} />
               <Route path="/add" element={<Add url={url} token={token} />} />
               <Route path="/list" element={<List url={url} token={token} />} />
+              <Route path="/categories" element={<Categories url={url} token={token} />} />
               <Route path="/orders" element={<Orders url={url} token={token} />} />
               <Route path="*" element={<Navigate to="/" replace />} />
             </Route>

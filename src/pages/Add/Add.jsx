@@ -3,14 +3,19 @@ import PropTypes from "prop-types";
 import "./Add.css";
 import axios from "axios";
 import { toast } from "react-toastify";
+import useCategories from "../../hooks/useCategories";
 import { assets } from "../../assets/admin_assets/assets";
 
 const Add = ({ url, token }) => {
+  const { categories } = useCategories(url);
   const [data, setData] = useState({
     name: "",
     price: "",
-    category: "burgers",
+    category: "",
   });
+
+  // Tant que rien n'est choisi, la première catégorie est sélectionnée
+  const selectedCategory = data.category || categories[0]?.slug || "";
 
   const [image, setImage] = useState(null);
 
@@ -33,7 +38,7 @@ const Add = ({ url, token }) => {
     const formData = new FormData();
     formData.append("name", data.name);
     formData.append("price", Number(data.price));
-    formData.append("category", data.category);
+    formData.append("category", selectedCategory);
 
     if (image) {
       formData.append("image", image);
@@ -49,7 +54,7 @@ const Add = ({ url, token }) => {
 
       if (response.data.success) {
         toast.success("Produit ajouté avec succès !");
-        setData({ name: "", price: "", category: "burgers" });
+        setData({ name: "", price: "", category: "" });
         setImage(null);
       } else {
         toast.error(response.data.message || "Erreur lors de l'ajout du produit");
@@ -106,11 +111,14 @@ const Add = ({ url, token }) => {
             <select
               name="category"
               onChange={onChangeHandler}
-              value={data.category}
+              value={selectedCategory}
+              required
             >
-              <option value="burgers">Burgers</option>
-              <option value="drinks">Boissons</option>
-              <option value="sides">Accompagnements</option>
+              {categories.map((category) => (
+                <option key={category._id} value={category.slug}>
+                  {category.name}
+                </option>
+              ))}
             </select>
           </div>
 

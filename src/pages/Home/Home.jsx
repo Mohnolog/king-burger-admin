@@ -29,6 +29,14 @@ const Home = ({ user }) => {
           </div>
         </Link>
 
+        <Link to="/categories" className="dashboard-card">
+          <div className="card-icon">🗂️</div>
+          <div className="card-info">
+            <h3>Catégories</h3>
+            <p>Créer, renommer ou supprimer des catégories</p>
+          </div>
+        </Link>
+
         <Link to="/orders" className="dashboard-card">
           <div className="card-icon">🛍️</div>
           <div className="card-info">
