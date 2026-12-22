@@ -15,7 +15,7 @@ admin
 │  │  └─ admin_assets          
 │  │     ├─ add_icon.png       
 │  │     ├─ assets.js          
-│  │     ├─ logo.png           
+│  │     ├─ logo.svg           
 │  │     ├─ order_icon.png     
 │  │     ├─ parcel_icon.png    
 │  │     ├─ profile_image.png  

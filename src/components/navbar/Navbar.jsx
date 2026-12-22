@@ -84,7 +84,7 @@ const Navbar = ({ url, setUser, user, setUserProfile }) => {
 
   return (
     <div className="navbar">
-      <img className="logo" src={assets.logo} alt="logo" />
+      <img className="logo" src={assets.logo} alt="KingBurger (démo)" />
 
       <div className="profile-wrapper">
         <input 

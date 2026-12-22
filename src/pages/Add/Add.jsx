@@ -100,7 +100,7 @@ const Add = ({ url, token }) => {
             value={data.name}
             type="text"
             name="name"
-            placeholder="Ex: Big King XXL"
+            placeholder="Ex: Le Colosse"
             required
           />
         </div>

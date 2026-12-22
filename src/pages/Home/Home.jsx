@@ -9,7 +9,7 @@ const Home = ({ user }) => {
     <div className="home">
       <header className="home-header">
         <h1>Bonjour, {username} 👋</h1>
-        <p>Bienvenue sur votre espace de gestion Burger King.</p>
+        <p>Bienvenue sur votre espace de gestion KingBurger.</p>
       </header>
 
       <div className="dashboard-grid">
