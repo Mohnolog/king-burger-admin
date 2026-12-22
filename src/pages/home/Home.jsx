@@ -25,7 +25,7 @@ const Home = ({ user }) => {
           <div className="card-icon">📋</div>
           <div className="card-info">
             <h3>Liste des produits</h3>
-            <p>Consulter, modifier ou supprimer des articles</p>
+            <p>Consulter ou supprimer des articles</p>
           </div>
         </Link>
 
