@@ -50,7 +50,7 @@ const Orders = ({ url, token }) => {
       }
     } catch (error) {
       console.error("Erreur statut :", error);
-      toast.error("Impossible de modifier le statut");
+      toast.error(error.response?.data?.message || "Impossible de modifier le statut");
     }
   };
 
@@ -70,7 +70,7 @@ const Orders = ({ url, token }) => {
         }
       } catch (error) {
         console.error("Erreur suppression :", error);
-        toast.error("Impossible de supprimer la commande");
+        toast.error(error.response?.data?.message || "Impossible de supprimer la commande");
       }
     }
   };

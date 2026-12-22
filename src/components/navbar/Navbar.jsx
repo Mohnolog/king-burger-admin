@@ -48,7 +48,7 @@ const Navbar = ({ url, setUser, user, setUserProfile }) => {
       }
     } catch (err) {
       console.error("Erreur lors du changement de photo :", err);
-      toast.error("Impossible de changer la photo");
+      toast.error(err.response?.data?.message || "Impossible de changer la photo");
     } finally {
       setLoading(false);
     }
@@ -70,7 +70,7 @@ const Navbar = ({ url, setUser, user, setUserProfile }) => {
       }
     } catch (err) {
       console.error("Erreur lors de la suppression de l'image :", err);
-      toast.error("Impossible de supprimer la photo");
+      toast.error(err.response?.data?.message || "Impossible de supprimer la photo");
     } finally {
       setLoading(false);
     }

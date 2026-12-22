@@ -9,6 +9,7 @@
 }
 
 body {
+  font-family: "Outfit", sans-serif; /* index.css remet la police par défaut */
   min-height: 100vh;
   background-color: #fcfcfc;
 }
@@ -27,4 +28,14 @@ hr {
 /* Alignement côte à côte de la Sidebar et du contenu */
 .app-content {
   display: flex;
+}
+
+/* Bandeau du compte démo */
+.demo-banner {
+  padding: 10px 20px;
+  background-color: #fff0e6;
+  color: #a34e00;
+  font-size: 14px;
+  text-align: center;
+  line-height: 1.4;
 }

@@ -77,3 +77,45 @@
   background-color: #cccccc;
   cursor: not-allowed;
 }
+
+/* Identifiants du compte démo */
+.demo-box {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px;
+  background-color: #fff8f2;
+  border: 1px dashed #ed7800;
+  border-radius: 8px;
+  font-size: 14px;
+  color: #444444;
+}
+
+.demo-box-title {
+  font-weight: 600;
+  color: #a34e00;
+}
+
+.demo-box button {
+  margin-top: 4px;
+  padding: 8px;
+  background-color: #ffffff;
+  color: #a34e00;
+  border: 1px solid #ed7800;
+  border-radius: 6px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.demo-box button:hover {
+  background-color: #fff0e6;
+}
+
+.server-notice {
+  padding: 10px;
+  background-color: #f4f4f4;
+  border-radius: 6px;
+  font-size: 14px;
+  text-align: center;
+  line-height: 1.4;
+}

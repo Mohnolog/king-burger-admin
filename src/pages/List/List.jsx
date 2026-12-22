@@ -39,7 +39,7 @@ const List = ({ url, token }) => {
       }
     } catch (error) {
       console.error("Erreur suppression :", error);
-      toast.error("Impossible de supprimer le produit");
+      toast.error(error.response?.data?.message || "Impossible de supprimer le produit");
     }
   };
 

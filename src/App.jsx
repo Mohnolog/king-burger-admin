@@ -4,11 +4,11 @@ import Cookies from "js-cookie";
 import Navbar from "./components/navbar/Navbar";
 import Layout from "./components/layout/Layout"; // 👈 Import du Layout
 import { BrowserRouter as Router, Routes, Route, Navigate } from "react-router-dom";
-import Home from "./pages/home/Home";
-import Add from "./pages/add/Add";
-import List from "./pages/list/List";
+import Home from "./pages/Home/Home";
+import Add from "./pages/Add/Add";
+import List from "./pages/List/List";
 import Orders from "./pages/Orders/Orders";
-import Login from "./pages/login/Login";
+import Login from "./pages/Login/Login";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import axios from "axios";
@@ -60,7 +60,8 @@ function App() {
     });
   };
 
-  const isUserAdmin = userType && userType.toLowerCase() === "admin";
+  const isDemo = userType === "Demo";
+  const isUserAdmin = isDemo || (userType && userType.toLowerCase() === "admin");
   const isAdminAuthenticated = Boolean(token && isUserAdmin);
 
   return (
@@ -81,6 +82,11 @@ function App() {
             url={url} 
           />
           <hr />
+          {isDemo && (
+            <p className="demo-banner">
+              Mode démo : vous pouvez tout consulter, mais les modifications sont désactivées.
+            </p>
+          )}
 
           {/* 👈 Routes imbriquées sous Layout */}
           <Routes>

@@ -1,9 +1,12 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "./Login.css";
 import axios from "axios";
 import { toast } from "react-toastify";
 import PropTypes from "prop-types";
+
+// Compte public en lecture seule, destiné aux visiteurs
+const DEMO_ACCOUNT = { email: "demo@king-burger.fr", password: "DemoBurger2026" };
 
 const Login = ({ url, setUser }) => {
   const [data, setData] = useState({
@@ -12,7 +15,19 @@ const Login = ({ url, setUser }) => {
   });
 
   const [loading, setLoading] = useState(false);
+  const [serverIsWaking, setServerIsWaking] = useState(false);
   const navigate = useNavigate();
+
+  // Réveille le serveur Render dès l'ouverture et prévient si c'est long
+  useEffect(() => {
+    const timer = setTimeout(() => setServerIsWaking(true), 3000);
+    const stopWaiting = () => {
+      clearTimeout(timer);
+      setServerIsWaking(false);
+    };
+    axios.get(`${url}/api/products`).catch(() => {}).finally(stopWaiting);
+    return () => clearTimeout(timer);
+  }, [url]);
 
   const onChangeHandler = (event) => {
     const { name, value } = event.target;
@@ -30,8 +45,8 @@ const Login = ({ url, setUser }) => {
         // Extraction flexible du rôle (userType ou role)
         const role = response.data.userType || response.data.role || "User";
 
-        // Filtre strict : Seul un administrateur peut entrer
-        if (role === "Admin") {
+        // Filtre strict : administrateur, ou compte démo en lecture seule
+        if (role === "Admin" || role === "Demo") {
           toast.success("Connexion Administration réussie !");
           
           // Mise à jour de l'état global
@@ -59,6 +74,21 @@ const Login = ({ url, setUser }) => {
     <div className="login-container">
       <form onSubmit={onLogin} className="login-form">
         <h2>Espace Administration</h2>
+
+        <div className="demo-box">
+          <p className="demo-box-title">Accès démo (lecture seule)</p>
+          <p>Email : {DEMO_ACCOUNT.email}</p>
+          <p>Mot de passe : {DEMO_ACCOUNT.password}</p>
+          <button type="button" onClick={() => setData(DEMO_ACCOUNT)}>
+            Remplir avec ces identifiants
+          </button>
+        </div>
+
+        {serverIsWaking && (
+          <p className="server-notice" role="status">
+            Le serveur démarre, cela peut prendre environ une minute…
+          </p>
+        )}
 
         <div className="input-group">
           <label htmlFor="email">Adresse Email Admin</label>
